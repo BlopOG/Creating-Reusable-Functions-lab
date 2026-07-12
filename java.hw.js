@@ -83,4 +83,35 @@ const aveAgeResult = totalAge / LabData.length;
 
 console.log(`Total Combined Age: ${totalAge}`);
 console.log(`Average Age of the Squad: ${aveAgeResult}`);
+// PART 3: OBJECT COPIES VS REFERENCES LAST PARTTT YAYY
 
+// directly mutates original object data
+function incrementAgeDirectly(dataObj) {
+    if (dataObj.age === undefined) {
+        dataObj.age = 0;
+    } else {
+        dataObj.age = Number(dataObj.age) + 1; // parse string or it concatenates
+    }
+    dataObj.updated_at = new Date(); // timestamp
+    return dataObj;
+}
+
+// creates a distinct shallow clone first, should work... hopefully
+function incrementAgeOnCopy(dataObj) {
+    const freshCopy = { ...dataObj }; // spread operator copy
+    
+    if (freshCopy.age === undefined) {
+        freshCopy.age = 0;
+    } else {
+        freshCopy.age = Number(freshCopy.age) + 1;
+    }
+    
+    // safe date clone check 
+    if (dataObj.updated_at) {
+        freshCopy.updated_at = new Date(dataObj.updated_at.getTime());
+    } else {
+        freshCopy.updated_at = new Date();
+    }
+    
+    return freshCopy;
+}
